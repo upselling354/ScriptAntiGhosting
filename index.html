@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skrip Anti-Ghosting Properti</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: #f7f6f2;
+    color: #1a1a1a;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+  }
+  .container { max-width: 720px; margin: 0 auto; }
+
+  .header { margin-bottom: 1.75rem; }
+  .header h1 { font-size: 22px; font-weight: 600; color: #1a1a1a; margin-bottom: 5px; }
+  .header p { font-size: 13.5px; color: #666; }
+
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1.25rem; }
+  .tab-btn {
+    font-size: 12px; font-weight: 500; padding: 6px 14px;
+    border-radius: 99px; border: 1px solid #d5d3ce;
+    background: #fff; color: #555;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .tab-btn:hover { background: #f0ede8; }
+  .tab-btn.active { background: #1a1a2e; color: #fff; border-color: #1a1a2e; }
+
+  .card {
+    background: #fff;
+    border: 1px solid #e5e3de;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .card-header {
+    padding: 12px 16px;
+    display: flex; align-items: center; gap: 10px;
+    cursor: pointer; user-select: none;
+    border-bottom: 1px solid transparent;
+    transition: background 0.12s;
+  }
+  .card-header:hover { background: #f9f8f5; }
+  .card-header.open { border-bottom-color: #e5e3de; }
+
+  .badge {
+    font-size: 10px; font-weight: 600; padding: 3px 8px;
+    border-radius: 99px; text-transform: uppercase; letter-spacing: 0.5px; flex-shrink: 0;
+  }
+  .badge-day   { background: #e8f4fd; color: #1565c0; }
+  .badge-warm  { background: #fff3e0; color: #e65100; }
+  .badge-cold  { background: #fce4ec; color: #ad1457; }
+  .badge-last  { background: #f3e5f5; color: #6a1b9a; }
+  .badge-special { background: #e8f5e9; color: #2e7d32; }
+
+  .card-title { font-size: 14px; font-weight: 500; color: #1a1a1a; flex: 1; }
+  .card-sub   { font-size: 12px; color: #888; margin-top: 1px; }
+  .arrow      { font-size: 11px; color: #aaa; transition: transform 0.2s; }
+  .arrow.open { transform: rotate(90deg); }
+
+  .card-body { padding: 0 16px 16px; display: none; }
+  .card-body.show { display: block; }
+
+  .timing-note {
+    font-size: 11px; color: #888;
+    border-left: 2px solid #e0ddd8;
+    padding-left: 10px; margin: 12px 0 10px;
+    font-style: italic;
+  }
+  .bubble-wrap { margin-bottom: 10px; }
+  .bubble-label { font-size: 11px; font-weight: 500; color: #999; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px; }
+  .bubble {
+    background: #f7f6f2;
+    border-radius: 0 12px 12px 12px;
+    padding: 10px 14px;
+    font-size: 13.5px; line-height: 1.65;
+    color: #1a1a1a;
+    border: 1px solid #e5e3de;
+    white-space: pre-wrap; word-break: break-word;
+  }
+  .note-box {
+    background: #fffde7; border: 1px solid #f9a825;
+    border-radius: 8px; padding: 8px 12px; margin-top: 10px;
+    font-size: 12px; color: #5d4037; line-height: 1.5;
+  }
+  .note-box strong { color: #e65100; }
+  .copy-btn {
+    margin-top: 10px; font-size: 12px; font-weight: 500;
+    padding: 7px 14px; border-radius: 8px;
+    border: 1px solid #d5d3ce; background: #fff; color: #333;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    transition: all 0.15s;
+  }
+  .copy-btn:hover { background: #f0ede8; }
+  .copy-btn.copied { background: #e8f5e9; border-color: #66bb6a; color: #2e7d32; }
+  .divider { height: 1px; background: #e5e3de; margin: 10px 0; }
+
+  .tip-section {
+    margin-top: 1.5rem; padding: 14px 16px;
+    background: #f0ede8; border-radius: 12px;
+    border: 1px solid #e0ddd8;
+  }
+  .tip-section h3 { font-size: 13px; font-weight: 600; color: #1a1a1a; margin-bottom: 8px; }
+  .tip-item { font-size: 12.5px; color: #555; margin-bottom: 5px; line-height: 1.5; display: flex; gap: 6px; }
+  .tip-icon { color: #e65100; flex-shrink: 0; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Skrip Anti-Ghosting Properti</h1>
+    <p>Pilih skenario sesuai situasi leads kamu. Klik kartu untuk lihat skrip lengkap.</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="filterTab('all', this)">Semua</button>
+    <button class="tab-btn" onclick="filterTab('warm', this)">Leads Hangat</button>
+    <button class="tab-btn" onclick="filterTab('cold', this)">Leads Dingin</button>
+    <button class="tab-btn" onclick="filterTab('special', this)">Situasi Khusus</button>
+  </div>
+
+  <div id="cards-container"></div>
+
+  <div class="tip-section">
+    <h3>Aturan Emas Anti-Ghosting</h3>
+    <div class="tip-item"><span class="tip-icon">▸</span><span>Jangan kirim lebih dari <strong>2x follow-up</strong> berturut tanpa balasan — jeda dulu 3-5 hari</span></div>
+    <div class="tip-item"><span class="tip-icon">▸</span><span>Selalu tutup dengan <strong>1 pertanyaan mudah dijawab</strong> — bukan kalimat terbuka</span></div>
+    <div class="tip-item"><span class="tip-icon">▸</span><span>Waktu terbaik kirim: <strong>Selasa–Kamis</strong>, jam 09.00–10.30 atau 19.00–20.30</span></div>
+    <div class="tip-item"><span class="tip-icon">▸</span><span>Gunakan nama leads — <strong>personalisasi meningkatkan reply rate 3x lipat</strong></span></div>
+    <div class="tip-item"><span class="tip-icon">▸</span><span>Jika tetap ghosting setelah 3 follow-up → pindahkan ke pipeline "nurture jangka panjang"</span></div>
+  </div>
+</div>
+
+<script>
+const scripts = [
+  {
+    id: 1, tag: 'warm', badgeClass: 'badge-day', badgeText: 'H+1',
+    title: 'Follow-up Sehari Setelah Pertama Kontak',
+    sub: 'Belum balas setelah chat pertama',
+    timing: 'Kirim 20-24 jam setelah pesan pertama',
+    messages: [
+      { label: 'Versi A — Pendek & Santai', text: 'Halo Kak [Nama] 👋\n\nSaya [Nama CS] dari [Proyek].\n\nKemarin saya sempat share info unitnya — ada yang ingin Kakak tanyakan lebih lanjut? Saya stand by sekarang 😊' },
+      { label: 'Versi B — Value + Urgensi Ringan', text: 'Halo Kak [Nama],\n\nMau mastiin info kemarin sampai ya. Kebetulan hari ini kami ada update posisi unit yang masih available — beberapa yang diminati kemarin sudah ada yang booking.\n\nKalau Kakak masih tertarik, boleh kabarin saya sekarang biar saya cek dulu status terbaru untuk Kakak 🙏' }
+    ],
+    note: 'Jangan tanya "Apakah sudah diterima pesannya?" — terkesan meragukan. Langsung masuk ke value.'
+  },
+  {
+    id: 2, tag: 'warm', badgeClass: 'badge-warm', badgeText: 'H+3',
+    title: 'Leads Hilang Setelah Tanya Harga',
+    sub: 'Chat berhenti setelah harga dikirim',
+    timing: 'Kirim 3 hari setelah kirim price list',
+    messages: [
+      { label: 'Skrip Utama — Reframe Harga', text: 'Halo Kak [Nama], selamat siang 🙏\n\nSaya mau follow up info harga yang kemarin saya share.\n\nBanyak calon pembeli fokus ke harga total dulu — padahal yang lebih penting itu cicilan per bulannya. Untuk unit [tipe], simulasi cicilan bisa mulai dari [Rp X/bulan] — lebih ringan dari sewa.\n\nKakak saat ini tinggal sewa atau tinggal sendiri, Kak?' }
+    ],
+    note: 'Pertanyaan di akhir sengaja mudah dijawab — membuka percakapan baru tanpa tekanan.'
+  },
+  {
+    id: 3, tag: 'warm', badgeClass: 'badge-warm', badgeText: 'H+5',
+    title: 'Setelah Survey / Visit Tapi Diam',
+    sub: 'Sudah hadir ke site/showroom tapi tidak ada kabar',
+    timing: 'Kirim 5-7 hari setelah kunjungan',
+    messages: [
+      { label: 'Skrip — Feedback + FOMO Halus', text: 'Halo Kak [Nama]! 😊\n\nSudah seminggu sejak Kakak berkunjung ke [Proyek] — semoga kesan kunjungannya menyenangkan ya.\n\nSaya ingin tanya pendapat Kakak saja: dari semua yang sudah dilihat, kira-kira apa yang masih jadi pertimbangan?\n\nTidak ada jawaban yang salah kok — justru feedback Kakak bantu saya cari solusi terbaik buat Kakak 🙏\n\nOh iya, unit [tipe] yang kemarin Kakak lihat — saat ini tinggal [X] unit tersisa.' }
+    ],
+    note: '"Tidak ada jawaban yang salah" menurunkan defensivitas. Leads akan lebih jujur dengan keberatannya.'
+  },
+  {
+    id: 4, tag: 'cold', badgeClass: 'badge-cold', badgeText: 'H+14',
+    title: 'Leads Ghosting 2 Minggu',
+    sub: 'Sudah 2x follow up, tidak ada respons',
+    timing: 'Kirim setelah 14 hari total silence',
+    messages: [
+      { label: 'Skrip — "Izin Pamit" (paling powerful)', text: 'Halo Kak [Nama],\n\nSaya [Nama] dari [Proyek]. Saya sudah beberapa kali menghubungi Kakak dan mungkin waktunya belum tepat.\n\nSaya tidak mau ganggu lebih lanjut — jadi ini pesan terakhir saya untuk saat ini.\n\nKalau suatu saat Kakak kembali mempertimbangkan investasi properti di area [lokasi], saya dengan senang hati siap bantu.\n\nTerima kasih sudah meluangkan waktu sebelumnya, Kak 🙏\n\nSalam hangat,\n[Nama CS]' }
+    ],
+    note: 'Skrip "izin pamit" secara psikologis memicu reaktansi — manusia tidak suka kehilangan opsi. Reply rate skrip ini sangat tinggi justru karena tidak memaksa.'
+  },
+  {
+    id: 5, tag: 'cold', badgeClass: 'badge-cold', badgeText: 'Reactivate',
+    title: 'Reaktivasi Leads Lama (1-3 Bulan)',
+    sub: 'Leads dari database lama yang tidak pernah closing',
+    timing: 'Untuk leads lama yang belum pernah di-follow up ulang',
+    messages: [
+      { label: 'Skrip — Update Situasi Baru', text: 'Halo Kak [Nama], perkenalkan saya [Nama] dari [Proyek] 🙏\n\nBeberapa waktu lalu Kakak pernah inquiry soal properti di [lokasi].\n\nSaya menghubungi karena ada update besar yang mungkin relevan buat Kakak:\n📌 [Update 1 — misal: harga baru lebih terjangkau]\n📌 [Update 2 — misal: progres konstruksi sudah X%]\n📌 [Update 3 — misal: ada promo spesial bulan ini]\n\nApakah Kakak masih mempertimbangkan properti di area tersebut? Kalau iya, senang sekali saya bantu dari awal lagi 😊' }
+    ],
+    note: 'Jangan katakan "Kakak dulu pernah..." — terkesan menagih. Framing ulang seolah ini kabar baru, bukan follow up utang.'
+  },
+  {
+    id: 6, tag: 'special', badgeClass: 'badge-special', badgeText: 'Keberatan',
+    title: 'Leads Bilang "Masih Pikir-pikir" Lalu Diam',
+    sub: 'Respons terakhir adalah "nanti ya" atau "masih pikir-pikir"',
+    timing: 'Kirim 7-10 hari setelah respons terakhir',
+    messages: [
+      { label: 'Skrip — Gali Keberatan Asli', text: 'Halo Kak [Nama]! Semoga sehat selalu 😊\n\nSaya mau bantu Kakak berpikir lebih mudah — biasanya yang bikin orang masih ragu itu salah satu dari ini:\n\n1️⃣ Harga atau DP terasa berat?\n2️⃣ Belum yakin sama developernya?\n3️⃣ Ada properti lain yang lagi dibandingkan?\n4️⃣ Timing belum pas karena kondisi tertentu?\n\nKakak yang mana, Kak? Saya bisa bantu cariin solusinya 🙏' }
+    ],
+    note: 'Memberikan pilihan membuat leads tidak perlu "mengarang" alasan. Mereka tinggal pilih — jauh lebih mudah dijawab.'
+  },
+  {
+    id: 7, tag: 'special', badgeClass: 'badge-last', badgeText: 'FOMO',
+    title: 'Trigger FOMO Tanpa Terkesan Memaksa',
+    sub: 'Leads tertarik tapi terus menunda',
+    timing: 'Gunakan saat ada momen nyata (unit terjual, harga naik, dll)',
+    messages: [
+      { label: 'Skrip — Social Proof + Scarcity', text: 'Kak [Nama], kabar baik dan kabar penting 😊\n\nKabar baiknya: unit [tipe] yang Kakak incar masih ada.\nKabar pentingnya: tadi siang ada 2 yang booking, jadi sekarang tinggal [X] unit.\n\nSaya tidak mau bikin Kakak terburu-buru — tapi saya juga tidak mau Kakak menyesal kalau unitnya sudah habis.\n\nKalau Kakak mau saya hold dulu 1x24 jam untuk unit ini sambil Kakak memutuskan, saya bisa usahakan. Mau saya coba, Kak? 🙏' }
+    ],
+    note: '"Saya tidak mau bikin Kakak terburu-buru" adalah kalimat trust builder — justru membuat tawaran hold terasa lebih genuine.'
+  },
+  {
+    id: 8, tag: 'special', badgeClass: 'badge-special', badgeText: 'Pasangan',
+    title: 'Leads Bilang "Harus Diskusi Dulu Sama Pasangan"',
+    sub: 'Decision maker ada dua pihak',
+    timing: 'Kirim 5-7 hari setelah respons terakhir',
+    messages: [
+      { label: 'Skrip — Libatkan Pasangan', text: 'Halo Kak [Nama] 😊\n\nSemoga sudah sempat diskusi sama pasangan ya.\n\nKalau boleh saya bantu — saya bisa siapkan materi lengkap yang bisa Kakak share langsung ke pasangan: simulasi cicilan, foto unit, dan lokasi strategisnya. Jadi diskusinya lebih mudah dan Kakak tidak perlu jelasin dari nol.\n\nApa nomor WhatsApp pasangan Kakak boleh saya ikutkan? Atau saya bisa bikin ringkasannya untuk Kakak saja dulu 🙏' }
+    ],
+    note: 'Jangan tunggu — inisiatif untuk membantu proses diskusi justru mempercepat keputusan.'
+  }
+];
+
+let currentFilter = 'all';
+
+function filterTab(tag, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentFilter = tag;
+  renderCards();
+}
+
+function renderCards() {
+  const container = document.getElementById('cards-container');
+  const filtered = currentFilter === 'all' ? scripts : scripts.filter(s => s.tag === currentFilter);
+  container.innerHTML = '';
+  filtered.forEach(s => {
+    const el = document.createElement('div');
+    el.className = 'card';
+    el.innerHTML = `
+      <div class="card-header" onclick="toggleCard(${s.id})" id="header-${s.id}">
+        <span class="badge ${s.badgeClass}">${s.badgeText}</span>
+        <div style="flex:1">
+          <div class="card-title">${s.title}</div>
+          <div class="card-sub">${s.sub}</div>
+        </div>
+        <span class="arrow" id="arrow-${s.id}">▶</span>
+      </div>
+      <div class="card-body" id="body-${s.id}">
+        <div class="timing-note">⏰ ${s.timing}</div>
+        ${s.messages.map((m, i) => `
+          <div class="bubble-wrap">
+            <div class="bubble-label">${m.label}</div>
+            <div class="bubble" id="bubble-${s.id}-${i}">${m.text}</div>
+            <button class="copy-btn" id="copy-${s.id}-${i}" onclick="copyText(${s.id}, ${i})">
+              <span>Salin Skrip</span>
+            </button>
+          </div>
+          ${i < s.messages.length - 1 ? '<div class="divider"></div>' : ''}
+        `).join('')}
+        ${s.note ? `<div class="note-box"><strong>💡 Tips CS:</strong> ${s.note}</div>` : ''}
+      </div>
+    `;
+    container.appendChild(el);
+  });
+}
+
+function toggleCard(id) {
+  const body = document.getElementById('body-' + id);
+  const arrow = document.getElementById('arrow-' + id);
+  const header = document.getElementById('header-' + id);
+  const isOpen = body.classList.contains('show');
+  document.querySelectorAll('.card-body').forEach(b => b.classList.remove('show'));
+  document.querySelectorAll('.arrow').forEach(a => a.classList.remove('open'));
+  document.querySelectorAll('.card-header').forEach(h => h.classList.remove('open'));
+  if (!isOpen) {
+    body.classList.add('show');
+    arrow.classList.add('open');
+    header.classList.add('open');
+  }
+}
+
+function copyText(scriptId, msgIdx) {
+  const bubble = document.getElementById(`bubble-${scriptId}-${msgIdx}`);
+  const btn = document.getElementById(`copy-${scriptId}-${msgIdx}`);
+  const text = bubble.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.classList.add('copied');
+    btn.querySelector('span').textContent = 'Tersalin!';
+    setTimeout(() => { btn.classList.remove('copied'); btn.querySelector('span').textContent = 'Salin Skrip'; }, 2000);
+  }).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    btn.classList.add('copied'); btn.querySelector('span').textContent = 'Tersalin!';
+    setTimeout(() => { btn.classList.remove('copied'); btn.querySelector('span').textContent = 'Salin Skrip'; }, 2000);
+  });
+}
+
+renderCards();
+</script>
+</body>
+</html>
